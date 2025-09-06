@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metode Pembayaran - HamzOfficial</title>
+    <title>Portfolio Profesional - HamzOfficial</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Variabel CSS */
+        /* VARIABEL CSS */
         :root {
             --primary: #2c3e50;
             --secondary: #3498db;
@@ -19,591 +20,1133 @@
             --gopay: #00aeef;
             --qris: #663399;
             --text: #333;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
-            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --transition-fast: all 0.2s ease;
+            --transition-normal: all 0.3s ease;
+            --transition-slow: all 0.5s ease;
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-dana: linear-gradient(135deg, var(--dana), #0a6cad);
+            --gradient-gopay: linear-gradient(135deg, var(--gopay), #0088cc);
+            --gradient-qris: linear-gradient(135deg, var(--qris), #552a7a);
+            --gradient-success: linear-gradient(135deg, var(--success), #27ae60);
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 30px;
         }
 
-        /* Reset & Base Styles */
-        * {
+        /* RESET & BASE STYLES */
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
             color: var(--text);
             background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
             min-height: 100vh;
+            padding: 0;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* Container */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(174, 214, 241, 0.2) 0%, rgba(244, 247, 252, 0.1) 90%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* LOADING ANIMATION */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        .loader:before, .loader:after {
+            content: '';
+            position: absolute;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .loader:after {
+            border: 5px solid transparent;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transform: scaleX(0.7);
+            transition: var(--transition-normal);
+        }
+
+        h1:hover::after {
+            transform: scaleX(1);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* LAYOUT */
         .container {
-            width: 90%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 15px;
+            padding: 2rem;
         }
 
-        /* Header */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+
+        /* HEADER */
         header {
-            background: var(--gradient);
-            color: white;
-            padding: 1.5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .logo span::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: var(--transition-normal);
+        }
+
+        .logo:hover span::after {
+            transform: scaleX(1);
+        }
+
+        .tagline {
+            color: var(--dark);
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* NAVIGATION */
+        .navbar {
             position: sticky;
             top: 0;
-            z-index: 1000;
-            box-shadow: var(--shadow);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
         }
 
-        .header-content {
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .logo {
+        .nav-logo {
             font-size: 1.8rem;
             font-weight: 700;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo span {
-            color: var(--secondary);
+            color: var(--primary);
+            text-decoration: none;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 1.5rem;
+            gap: 2rem;
         }
 
         .nav-links a {
-            color: white;
             text-decoration: none;
+            color: var(--dark);
             font-weight: 500;
-            transition: var(--transition);
-            padding: 0.5rem 0;
             position: relative;
+            transition: var(--transition-normal);
         }
 
-        .nav-links a:after {
-            content: '';
+        .nav-links a::after {
+            content: "";
             position: absolute;
+            bottom: -5px;
+            left: 0;
             width: 0;
             height: 2px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--secondary);
-            transition: var(--transition);
+            background: var(--secondary);
+            transition: var(--transition-normal);
         }
 
-        .nav-links a:hover:after {
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover::after {
             width: 100%;
         }
 
-        /* Hero Section */
-        .hero {
-            padding: 3rem 0;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-            animation: fadeInDown 1s ease;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto;
-            color: var(--dark);
-            animation: fadeInUp 1s ease;
-        }
-
-        /* Payment Section */
-        .payment-section {
-            padding: 3rem 0;
-        }
-
-        .payment-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+        /* PAYMENT CARDS */
+        .payment-container {
+            margin-bottom: 4rem;
         }
 
         .payment-card {
-            background: white;
-            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius-lg);
             overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
             position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .payment-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .payment-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .payment-card:nth-child(3) {
+            animation-delay: 0.3s;
         }
 
         .payment-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: var(--shadow-lg);
         }
 
-        .payment-header {
-            padding: 1.5rem;
+        .card-header {
+            padding: 2rem;
             color: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            position: relative;
+            overflow: hidden;
         }
 
-        .payment-dana {
-            background: linear-gradient(135deg, var(--dana), #0a6cad);
+        .card-header::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(30deg);
+            transition: var(--transition-normal);
         }
 
-        .payment-gopay {
-            background: linear-gradient(135deg, var(--gopay), #0088cc);
+        .card-header:hover::after {
+            transform: translateX(100%) rotate(30deg);
         }
 
-        .payment-qris {
-            background: linear-gradient(135deg, var(--qris), #552a7a);
+        .dana-header {
+            background: var(--gradient-dana);
         }
 
-        .payment-icon {
-            font-size: 2.5rem;
+        .gopay-header {
+            background: var(--gradient-gopay);
+        }
+
+        .qris-header {
+            background: var(--gradient-qris);
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
             opacity: 0.9;
+            z-index: 1;
+            transition: var(--transition-normal);
         }
 
-        .payment-title {
-            font-size: 1.5rem;
-            font-weight: 600;
+        .payment-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
         }
 
-        .payment-body {
-            padding: 1.5rem;
-        }
-
-        .payment-info {
-            margin-bottom: 1.5rem;
+        .card-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .payment-number {
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--dark);
-            margin: 0.5rem 0;
-            padding: 0.8rem;
+            margin: 1rem 0;
+            padding: 1.5rem;
             background-color: #f8f9fa;
-            border-radius: 8px;
-            border-left: 4px solid var(--secondary);
+            border-radius: var(--border-radius-md);
+            border-left: 5px solid var(--secondary);
+            word-break: break-all;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
         }
 
+        .payment-number::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: translateX(-100%);
+            transition: var(--transition-normal);
+        }
+
+        .payment-number:hover::before {
+            transform: translateX(100%);
+        }
+
+        .payment-number:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* BUTTONS */
         .copy-btn {
-            background-color: var(--secondary);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: var(--transition);
             display: inline-flex;
             align-items: center;
-            margin-top: 0.5rem;
+            justify-content: center;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition-normal);
+            margin-top: 1rem;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .copy-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-success);
+            opacity: 0;
+            transition: var(--transition-normal);
+            z-index: -1;
         }
 
         .copy-btn:hover {
-            background-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .copy-btn:hover::before {
+            opacity: 1;
+        }
+
+        .copy-btn:active {
+            transform: translateY(1px);
         }
 
         .copy-btn i {
-            margin-right: 0.5rem;
+            margin-right: 0.8rem;
+            transition: var(--transition-normal);
         }
 
-        .payment-instruction {
+        .copy-btn:hover i {
+            transform: scale(1.2);
+        }
+
+        /* INSTRUCTIONS */
+        .instructions {
             background-color: #f8f9fa;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            margin-top: 1.5rem;
+            border-left: 5px solid var(--warning);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-normal);
         }
 
-        .instruction-title {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
+        .instructions:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .instructions-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
             color: var(--dark);
             display: flex;
             align-items: center;
         }
 
-        .instruction-title i {
-            margin-right: 0.5rem;
+        .instructions-title i {
+            margin-right: 0.8rem;
             color: var(--warning);
+            transition: var(--transition-normal);
+        }
+
+        .instructions:hover .instructions-title i {
+            transform: rotate(15deg);
         }
 
         .steps {
             list-style-type: none;
-            margin-top: 0.5rem;
+            margin-top: 1rem;
         }
 
         .steps li {
-            margin-bottom: 0.5rem;
-            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
             position: relative;
+            transition: var(--transition-normal);
         }
 
-        .steps li:before {
-            content: "•";
+        .steps li:hover {
+            transform: translateX(5px);
+        }
+
+        .steps li::before {
+            content: "→";
             color: var(--secondary);
             font-weight: bold;
             position: absolute;
             left: 0;
+            transition: var(--transition-normal);
         }
 
-        /* Notification */
+        .steps li:hover::before {
+            transform: translateX(5px);
+        }
+
+        /* NOTIFICATION */
         .notification {
             position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 1rem 1.5rem;
-            background-color: var(--success);
+            top: 2rem;
+            right: 2rem;
+            padding: 1.2rem 2rem;
+            background: var(--gradient-success);
             color: white;
-            border-radius: 5px;
-            box-shadow: var(--shadow);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
             transform: translateX(100%);
-            transition: transform 0.3s ease;
+            transition: var(--transition-normal);
             z-index: 1000;
+            display: flex;
+            align-items: center;
+            max-width: 350px;
+            backdrop-filter: blur(10px);
         }
 
         .notification.show {
             transform: translateX(0);
         }
 
-        /* Footer */
+        .notification i {
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        /* FOOTER */
         footer {
-            background-color: var(--dark);
+            background: var(--gradient-primary);
             color: white;
-            padding: 3rem 0 1.5rem;
-            margin-top: 3rem;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-column {
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .footer-column h3 {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .footer-column h3:after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 2px;
-            background-color: var(--secondary);
-            bottom: 0;
-            left: 0;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links a {
-            color: #ddd;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .footer-links a:hover {
-            color: var(--secondary);
-            padding-left: 5px;
-        }
-
-        .copyright {
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius-lg);
             text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Animations */
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-success);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition-normal);
+            text-decoration: none;
+            font-size: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: var(--transition-normal);
+        }
+
+        .social-link:hover::before {
+            transform: translateX(100%);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-text {
+            margin-top: 2rem;
+            opacity: 0.9;
+        }
+
+        .footer-text p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ANIMATIONS */
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes fadeInUp {
-            from { 
+            from {
                 opacity: 0;
                 transform: translateY(20px);
             }
-            to { 
+            to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        @keyframes fadeInDown {
-            from { 
+        @keyframes slideUp {
+            from {
                 opacity: 0;
-                transform: translateY(-20px);
+                transform: translateY(50px);
             }
-            to { 
+            to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
             }
             
-            .nav-links {
-                margin-top: 1.5rem;
-                justify-content: center;
-            }
-            
-            .nav-links li {
-                margin: 0 0.5rem;
-            }
-            
-            .hero h1 {
+            h2 {
                 font-size: 2rem;
             }
             
-            .payment-grid {
+            .grid-3 {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .grid-3 {
                 grid-template-columns: 1fr;
             }
+            
+            .card-title {
+                font-size: 1.6rem;
+            }
+            
+            .card-icon {
+                font-size: 2.8rem;
+            }
+            
+            .payment-number {
+                font-size: 1.3rem;
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .card-header {
+                padding: 1.5rem;
+            }
+            
+            .card-body {
+                padding: 1.5rem;
+            }
+            
+            .payment-number {
+                font-size: 1.2rem;
+                padding: 1rem;
+            }
+            
+            .notification {
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+        }
+
+        /* DARK MODE SUPPORT */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #f5f5f5;
+                --light: #2d3748;
+                --dark: #e2e8f0;
+            }
+            
+            body {
+                background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            }
+            
+            body::before {
+                background: radial-gradient(circle at 10% 20%, rgba(55, 65, 81, 0.5) 0%, rgba(26, 32, 44, 0.3) 90%);
+            }
+            
+            .payment-card,
+            header {
+                background: rgba(26, 32, 44, 0.95);
+            }
+            
+            .payment-number,
+            .instructions {
+                background-color: #2d3748;
+            }
+        }
+
+        /* UTILITY CLASSES */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+
+        .px-1 { padding-left: 1rem; padding-right: 1rem; }
+        .px-2 { padding-left: 2rem; padding-right: 2rem; }
+        .px-3 { padding-left: 3rem; padding-right: 3rem; }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: var(--border-radius-xl);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    Hamz<span>Official</span>
-                </div>
-                <ul class="nav-links">
-                    <li><a href="#dana">DANA</a></li>
-                    <li><a href="#gopay">GOPAY</a></li>
-                    <li><a href="#qris">QRIS</a></li>
-                </ul>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1>Metode Pembayaran HamzOfficial</h1>
-            <p>Pilih metode pembayaran yang paling mudah untuk Anda. Salin nomor atau minta QRIS ke admin.</p>
-        </div>
-    </section>
-
-    <!-- Payment Section -->
-    <section class="payment-section">
-        <div class="container">
-            <div class="payment-grid">
-                <!-- DANA Payment -->
-                <div class="payment-card" id="dana">
-                    <div class="payment-header payment-dana">
-                        <div class="payment-title">DANA</div>
-                        <div class="payment-icon">
-                            <i class="fas fa-wallet"></i>
-                        </div>
-                    </div>
-                    <div class="payment-body">
-                        <div class="payment-info">
-                            <p>Transfer ke nomor DANA berikut:</p>
-                            <div class="payment-number">085282813565</div>
-                            <button class="copy-btn" data-number="085282813565">
-                                <i class="fas fa-copy"></i> Salin Nomor
-                            </button>
-                        </div>
-                        <div class="payment-instruction">
-                            <div class="instruction-title">
-                                <i class="fas fa-info-circle"></i> Cara Pembayaran via DANA
-                            </div>
-                            <ol class="steps">
-                                <li>Buka aplikasi DANA di smartphone Anda</li>
-                                <li>Pilih menu "Kirim" atau "Transfer"</li>
-                                <li>Masukkan nomor 085282813565</li>
-                                <li>Masukkan jumlah nominal pembayaran</li>
-                                <li>Konfirmasi dan masukkan PIN DANA Anda</li>
-                                <li>Simpan bukti transfer untuk konfirmasi</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- GOPAY Payment -->
-                <div class="payment-card" id="gopay">
-                    <div class="payment-header payment-gopay">
-                        <div class="payment-title">GOPAY</div>
-                        <div class="payment-icon">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                    </div>
-                    <div class="payment-body">
-                        <div class="payment-info">
-                            <p>Transfer ke nomor GOPAY berikut:</p>
-                            <div class="payment-number">085282813565</div>
-                            <button class="copy-btn" data-number="085282813565">
-                                <i class="fas fa-copy"></i> Salin Nomor
-                            </button>
-                        </div>
-                        <div class="payment-instruction">
-                            <div class="instruction-title">
-                                <i class="fas fa-info-circle"></i> Cara Pembayaran via GOPAY
-                            </div>
-                            <ol class="steps">
-                                <li>Buka aplikasi Gojek di smartphone Anda</li>
-                                <li>Pilih menu "Bayar" atau "Transfer"</li>
-                                <li>Masukkan nomor 085282813565</li>
-                                <li>Masukkan jumlah nominal pembayaran</li>
-                                <li>Konfirmasi dan selesaikan transaksi</li>
-                                <li>Simpan bukti transfer untuk konfirmasi</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- QRIS Payment -->
-                <div class="payment-card" id="qris">
-                    <div class="payment-header payment-qris">
-                        <div class="payment-title">QRIS</div>
-                        <div class="payment-icon">
-                            <i class="fas fa-qrcode"></i>
-                        </div>
-                    </div>
-                    <div class="payment-body">
-                        <div class="payment-info">
-                            <p>Tidak ada QRIS all payment. Hanya ada QRIS online.</p>
-                            <div class="payment-instruction">
-                                <div class="instruction-title">
-                                    <i class="fas fa-exclamation-triangle"></i> Perhatian
-                                </div>
-                                <p>Untuk pembayaran via QRIS, silakan minta ke admin agar di-generate khusus untuk transaksi Anda.</p>
-                            </div>
-                        </div>
-                        <div class="payment-instruction">
-                            <div class="instruction-title">
-                                <i class="fas fa-info-circle"></i> Cara Pembayaran via QRIS
-                            </div>
-                            <ol class="steps">
-                                <li>Hubungi admin untuk meminta QRIS pembayaran</li>
-                                <li>Admin akan mengirimkan kode QR khusus untuk transaksi Anda</li>
-                                <li>Buka aplikasi mobile banking atau e-wallet yang mendukung QRIS</li>
-                                <li>Pilih menu "Scan QR" atau "Bayar dengan QRIS"</li>
-                                <li>Scan kode QR yang diberikan admin</li>
-                                <li>Konfirmasi pembayaran dan simpan buktinya</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Notification -->
-    <div class="notification" id="notification">
-        <i class="fas fa-check-circle"></i> Nomor berhasil disalin!
+    <!-- Loading Animation -->
+    <div class="loading-screen">
+        <div class="loader"></div>
+        <p class="loading-text">MEMUAT...</p>
     </div>
 
-    <!-- Footer -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Hamz<span>Official</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#payment">Pembayaran</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <header id="home">
+            <h1 class="logo">Hamz<span>Official</span></h1>
+            <p class="tagline">Solusi Profesional untuk Kebutuhan Digital Anda</p>
+        </header>
+
+        <section id="services" class="mb-3">
+            <h2 class="text-center">Layanan Kami</h2>
+            <div class="grid grid-3">
+                <div class="service-card payment-card">
+                    <div class="card-header dana-header">
+                        <h3 class="card-title">Web Development</h3>
+                        <i class="card-icon fas fa-code"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Pembuatan website profesional dengan teknologi terkini dan desain responsif.</p>
+                        <div class="instructions">
+                            <h4 class="instructions-title"><i class="fas fa-cogs"></i> Fitur</h4>
+                            <ul class="steps">
+                                <li>Desain modern dan responsif</li>
+                                <li>Optimasi SEO</li>
+                                <li>Integrasi payment gateway</li>
+                                <li>Dashboard admin</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card payment-card">
+                    <div class="card-header gopay-header">
+                        <h3 class="card-title">UI/UX Design</h3>
+                        <i class="card-icon fas fa-paint-brush"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Desain antarmuka pengguna yang intuitif dan pengalaman pengguna yang memukau.</p>
+                        <div class="instructions">
+                            <h4 class="instructions-title"><i class="fas fa-cogs"></i> Fitur</h4>
+                            <ul class="steps">
+                                <li>User research</li>
+                                <li>Wireframing & prototyping</li>
+                                <li>Desain interaktif</li>
+                                <li>Usability testing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card payment-card">
+                    <div class="card-header qris-header">
+                        <h3 class="card-title">Digital Marketing</h3>
+                        <i class="card-icon fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Strategi pemasaran digital untuk meningkatkan visibilitas dan pertumbuhan bisnis Anda.</p>
+                        <div class="instructions">
+                            <h4 class="instructions-title"><i class="fas fa-cogs"></i> Fitur</h4>
+                            <ul class="steps">
+                                <li>Social media marketing</li>
+                                <li>Content marketing</li>
+                                <li>Google Ads management</li>
+                                <li>Analytics & reporting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="payment" class="payment-container">
+            <h2 class="text-center">Metode Pembayaran</h2>
+            <div class="grid grid-3">
+                <div class="payment-card">
+                    <div class="card-header dana-header">
+                        <h3 class="card-title">DANA</h3>
+                        <i class="card-icon fas fa-wallet"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Transfer ke akun DANA berikut untuk pembayaran yang cepat dan aman.</p>
+                        <div class="payment-number">085282813565</div>
+                        <button class="copy-btn" data-text="085282813565">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                        <div class="instructions">
+                            <h4 class="instructions-title"><i class="fas fa-info-circle"></i> Cara Pembayaran</h4>
+                            <ul class="steps">
+                                <li>Buka aplikasi DANA</li>
+                                <li>Pilih "Kirim"</li>
+                                <li>Masukkan nomor di atas</li>
+                                <li>Konfirmasi pembayaran</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-card">
+                    <div class="card-header gopay-header">
+                        <h3 class="card-title">GoPay</h3>
+                        <i class="card-icon fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Gunakan GoPay untuk transaksi yang mudah dan cepat.</p>
+                        <div class="payment-number">085282813565</div>
+                        <button class="copy-btn" data-text="085282813565">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                        <div class="instructions">
+                            <h4 class="instructions-title"><i class="fas fa-info-circle"></i> Cara Pembayaran</h4>
+                            <ul class="steps">
+                                <li>Buka aplikasi Gojek</li>
+                                <li>Pilih "Bayar"</li>
+                                <li>Scan kode QR atau masukkan nomor</li>
+                                <li>Selesaikan pembayaran</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-card">
+                    <div class="card-header qris-header">
+                        <h3 class="card-title">QRIS</h3>
+                        <i class="card-icon fas fa-qrcode"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Bayar dengan scan QRIS melalui aplikasi e-wallet atau mobile banking Anda.</p>
+                        <div class="payment-number" style="text-align: center;">
+                            <i class="fas fa-qrcode" style="font-size: 100px;"></i>
+                        </div>
+                        <div class="instructions">
+                            <h4 class="instructions-title"><i class="fas fa-info-circle"></i> Cara Pembayaran</h4>
+                            <ul class="steps">
+                                <li>Buka aplikasi e-wallet/banking</li>
+                                <li>Pilih fitur "Scan QRIS"</li>
+                                <li>Arahkan kamera ke kode QR</li>
+                                <li>Konfirmasi pembayaran</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="mb-3">
+            <h2 class="text-center">Hubungi Kami</h2>
+            <div class="payment-card">
+                <div class="card-header" style="background: var(--gradient-primary);">
+                    <h3 class="card-title">Kontak & Informasi</h3>
+                    <i class="card-icon fas fa-envelope"></i>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div>
+                            <h4><i class="fas fa-envelope"></i> Email</h4>
+                            <p>alzahirahamdan@gmail.com</p>
+                        </div>
+                        <div>
+                            <h4><i class="fas fa-phone"></i> Telegram</h4>
+                            <p>t.me/HamzOfficial1</p>
+                        </div>
+                        <div>
+                            <h4><i class="fas fa-clock"></i> Jam Operasional</h4>
+                            <p>Senin - Jumat: 09.00 - 17.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>HamzOfficial</h3>
-                    <p>Penyedia layanan NOKOS berbagai negara, Panel Bot WA, Jasa Banneds, dan jasa pembuatan website profesional.</p>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Kontak</h3>
-                    <ul class="footer-links">
-                        <li><a href="https://www.instagram.com/hamdan_zahira1?igsh=eHM4OGoyMDUxdnBl" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
-                        <li><a href="https://t.me/HamzOfficial1" target="_blank"><i class="fab fa-telegram"></i> Telegram 1</a></li>
-                        <li><a href="https://t.me/HamzOffccc" target="_blank"><i class="fab fa-telegram"></i> Telegram 2</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Layanan</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">NOKOS berbagai negara</a></li>
-                        <li><a href="#">Panel Bot WhatsApp</a></li>
-                        <li><a href="#">Jasa Banneds WhatsApp</a></li>
-                        <li><a href="#">Pembuatan Website</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>&copy; 2025 HamzOfficial. All Rights Reserved.</p>
-            </div>
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="footer-text">
+            <p>&copy; 2023 HamzOfficial. All Rights Reserved.</p>
+            <p>Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> for you</p>
         </div>
     </footer>
 
+    <div class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Nomor berhasil disalin!</span>
+    </div>
+
     <script>
-        // Copy to clipboard functionality
+        // Loading animation
+        document.addEventListener("DOMContentLoaded", function() {
+            const loadingScreen = document.querySelector('.loading-screen');
+            
+            // Simulate loading delay
+            setTimeout(function() {
+                loadingScreen.classList.add('hidden');
+                
+                // Remove loading screen after transition
+                setTimeout(function() {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+
+        // Copy button functionality
         document.querySelectorAll('.copy-btn').forEach(button => {
             button.addEventListener('click', function() {
-                const number = this.getAttribute('data-number');
-                navigator.clipboard.writeText(number).then(() => {
-                    showNotification('Nomor berhasil disalin: ' + number);
+                const textToCopy = this.getAttribute('data-text');
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    // Show notification
+                    const notification = document.querySelector('.notification');
+                    notification.classList.add('show');
+                    
+                    // Hide notification after 3 seconds
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 3000);
                 }).catch(err => {
-                    showNotification('Gagal menyalin nomor: ' + err);
+                    console.error('Failed to copy: ', err);
                 });
             });
         });
 
-        // Show notification
-        function showNotification(message) {
-            const notification = document.getElementById('notification');
-            notification.innerHTML = '<i class="fas fa-check-circle"></i> ' + message;
-            notification.classList.add('show');
-            
-            setTimeout(() => {
-                notification.classList.remove('show');
-            }, 3000);
-        }
-
-        // Smooth scrolling for anchor links
+        // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -620,6 +1163,33 @@
                 }
             });
         });
+
+        // Add animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.payment-card, h2, h3');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animation
+        document.querySelectorAll('.payment-card, h2, h3').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+
+        // Listen for scroll events
+        window.addEventListener('scroll', animateOnScroll);
+        // Trigger once on load
+        window.addEventListener('load', animateOnScroll);
     </script>
 </body>
 </html>
